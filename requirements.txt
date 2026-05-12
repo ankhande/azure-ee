@@ -1,0 +1,5 @@
+# These are installed on top of what azure.azcollection pulls in automatically.
+# You can leave this empty if relying solely on the collection's requirements.txt,
+# or add extras here:
+
+packaging>=21.0

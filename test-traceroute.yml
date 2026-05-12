@@ -1,0 +1,2 @@
+- name: Run tracepath to targets
+  ansible.builtin.command: "tracepath {{ item }}"

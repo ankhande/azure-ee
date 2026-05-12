@@ -1,0 +1,23 @@
+---
+version: 3
+
+images:
+  base_image:
+    name: registry.redhat.io/ansible-automation-platform-26/ee-minimal-rhel9:latest
+
+dependencies:
+  galaxy: requirements.yml
+  python: requirements.txt
+  system: bindep.txt
+
+options:
+  # ee-minimal-rhel9 uses microdnf — must declare this explicitly
+  package_manager_path: /usr/bin/microdnf
+
+additional_build_steps:
+  prepend_galaxy:
+    - RUN python3 -m pip install --upgrade pip setuptools wheel
+  append_final:
+    - RUN tracepath --version || true
+    - RUN ping -c 1 127.0.0.1
+    - RUN python3 -c "import azure.mgmt.resource; print('Azure SDK OK')"

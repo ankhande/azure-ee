@@ -1,0 +1,30 @@
+# Ansible Navigator artifacts and logs
+*.log
+*-artifact-*.json
+ansible-navigator.log
+nav-debug.log
+
+# Ansible Builder generated context (reproducible, don't commit)
+context/
+
+# Azure credentials — NEVER commit these
+.env
+*.env
+credentials
+.azure/
+
+# Python virtual environment
+executionenv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Temp files
+*.tmp
+*.bak

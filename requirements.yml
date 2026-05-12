@@ -1,0 +1,6 @@
+---
+collections:
+  - name: azure.azcollection
+    source: https://galaxy.ansible.com
+    # Pin to a specific version for reproducibility (recommended for production)
+    # version: "2.4.0"

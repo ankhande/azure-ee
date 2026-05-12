@@ -1,0 +1,51 @@
+---
+- name: Test Azure Operations via azure.azcollection
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    resource_group: "ansible-ee-test-rg"
+    location: "eastus"
+
+  tasks:
+
+    - name: Get Azure subscription facts
+      azure.azcollection.azure_rm_subscription_info:
+      register: subscription_info
+
+    - name: Display subscription info
+      ansible.builtin.debug:
+        msg: "Connected to subscription: {{ subscription_info.subscriptions[0].display_name }}"
+
+    - name: Create a resource group
+      azure.azcollection.azure_rm_resourcegroup:
+        name: "{{ resource_group }}"
+        location: "{{ location }}"
+        tags:
+          environment: "ansible-ee-test"
+          created_by: "ansible-builder"
+      register: rg_result
+
+    - name: Display resource group result
+      ansible.builtin.debug:
+        msg: "Resource group '{{ resource_group }}' state: {{ rg_result.state }}"
+
+    - name: List all resource groups
+      azure.azcollection.azure_rm_resourcegroup_info:
+      register: rg_list
+
+    - name: Show resource group count
+      ansible.builtin.debug:
+        msg: "Found {{ rg_list.resourcegroups | length }} resource groups in this subscription"
+
+    - name: Delete the test resource group (cleanup)
+      azure.azcollection.azure_rm_resourcegroup:
+        name: "{{ resource_group }}"
+        state: absent
+        force_delete_nonempty: true
+      register: delete_result
+
+    - name: Confirm cleanup
+      ansible.builtin.debug:
+        msg: "Resource group deleted: {{ delete_result.changed }}"

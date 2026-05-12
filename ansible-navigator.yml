@@ -1,0 +1,15 @@
+---
+ansible-navigator:
+  execution-environment:
+    image: azure-ee:1.0
+    pull:
+      policy: never          # ← change to 'never' so it won't try to pull anything
+    environment-variables:
+      pass:
+        - AZURE_SUBSCRIPTION_ID
+        - AZURE_CLIENT_ID
+        - AZURE_SECRET
+        - AZURE_TENANT
+  mode: stdout
+  playbook-artifact:
+    enable: false

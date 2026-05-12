@@ -1,0 +1,6 @@
+# Network diagnostic utilities — what we're adding as the "utility"
+iputils [platform:rpm]
+bind-utils [platform:rpm]
+
+# SSH clients (useful for many playbooks)
+openssh-clients [platform:rpm]
